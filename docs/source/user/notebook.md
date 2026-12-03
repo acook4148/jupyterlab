@@ -131,6 +131,10 @@ collapser button on left of each cell:
 </div>
 ```
 
+A collapsed code cell shows its first line of code. To give it a title, select
+the cell and enter a **Collapsed cell title** under **Common Tools** in the
+[Property Inspector](#metadata-editor). Clear the field to show the first line again.
+
 (enable-scrolling)=
 
 Enable scrolling for long outputs by right-clicking on a cell and

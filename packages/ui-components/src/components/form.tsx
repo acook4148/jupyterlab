@@ -533,7 +533,7 @@ const CustomTemplateFactory = (options: FormComponent.ILabCustomizerProps) =>
               props.compact ? (
                 <div className="jp-FormGroup-compactTitle">
                   <div className="jp-FormGroup-fieldLabel jp-FormGroup-contentItem">
-                    {label}
+                    <label htmlFor={id}>{label}</label>
                   </div>
                   {isItem && schema.description && needsDescription && (
                     <div className="jp-FormGroup-description">

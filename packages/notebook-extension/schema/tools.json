@@ -13,6 +13,11 @@
             "title": "Cell tool",
             "type": "null"
           },
+          "/jupyterlab_collapsed_title": {
+            "title": "Collapsed cell title",
+            "description": "Leave empty to show the first line of code.",
+            "type": "string"
+          },
           "/editable": {
             "title": "Editable",
             "type": "boolean",
@@ -143,6 +148,9 @@
         }
       },
       "metadataOptions": {
+        "/jupyterlab_collapsed_title": {
+          "cellTypes": ["code"]
+        },
         "_CELL-TOOL": {
           "customRenderer": "@jupyterlab/notebook-extension:active-cell-tool.renderer"
         },

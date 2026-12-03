@@ -469,9 +469,7 @@ export class Cell<T extends ICellModel = ICellModel> extends Widget {
       if (value) {
         this._input!.parent = null;
         if (this._inputPlaceholder) {
-          this._inputPlaceholder.text = this.model.sharedModel
-            .getSource()
-            .split('\n')?.[0];
+          this._inputPlaceholder.text = this._getInputPlaceholderText();
         }
         layout.addWidget(this._inputPlaceholder!);
       } else {
@@ -651,15 +649,13 @@ export class Cell<T extends ICellModel = ICellModel> extends Widget {
       callback: () => {
         this.inputHidden = !this.inputHidden;
       },
-      text: input.model.sharedModel.getSource().split('\n')[0],
+      text: this._getInputPlaceholderText(),
       translator: this.translator
     });
 
-    input.model.contentChanged.connect((sender, args) => {
+    input.model.contentChanged.connect(() => {
       if (this._inputPlaceholder && this.inputHidden) {
-        this._inputPlaceholder.text = sender.sharedModel
-          .getSource()
-          .split('\n')?.[0];
+        this._inputPlaceholder.text = this._getInputPlaceholderText();
       }
     }, this);
 
@@ -731,10 +727,20 @@ export class Cell<T extends ICellModel = ICellModel> extends Widget {
 
   protected onContentChanged() {
     if (this.inputHidden && this._inputPlaceholder) {
-      this._inputPlaceholder.text = this.model.sharedModel
-        .getSource()
-        .split('\n')?.[0];
+      this._inputPlaceholder.text = this._getInputPlaceholderText();
     }
+  }
+
+  private _getInputPlaceholderText(): string {
+    if (this.model.type === 'code') {
+      const title: unknown = this.model.getMetadata(
+        'jupyterlab_collapsed_title'
+      );
+      if (typeof title === 'string' && title.trim()) {
+        return title.trim();
+      }
+    }
+    return this.model.sharedModel.getSource().split('\n', 1)[0];
   }
 
   /**
