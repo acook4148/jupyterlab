@@ -587,6 +587,33 @@ describe('cells/widget', () => {
     const contentFactory = NBTestUtils.createCodeCellFactory();
     const model = new CodeCellModel();
 
+    describe('#inputHidden', () => {
+      it('should show the optional title and restore the source preview when cleared', () => {
+        const model = new CodeCellModel();
+        model.sharedModel.setSource('import math\nimport time');
+        model.setMetadata('jupyterlab_collapsed_title', 'Plotting helpers');
+        const cell = new CodeCell({
+          model,
+          contentFactory,
+          rendermime,
+          placeholder: false
+        });
+        cell.inputHidden = true;
+        const preview = cell.node.querySelector<HTMLElement>(
+          '.jp-InputPlaceholder .jp-PlaceholderText'
+        );
+        expect(preview?.innerText).toBe('Plotting helpers');
+        model.sharedModel.setSource('import pathlib\nimport time');
+        expect(preview?.innerText).toBe('Plotting helpers');
+        model.setMetadata('jupyterlab_collapsed_title', 'Paths');
+        expect(preview?.innerText).toBe('Paths');
+        model.deleteMetadata('jupyterlab_collapsed_title');
+        expect(preview?.innerText).toBe('import pathlib');
+        cell.dispose();
+        model.dispose();
+      });
+    });
+
     describe('#constructor()', () => {
       it('should create a code cell widget', () => {
         const widget = new CodeCell({ model, rendermime, contentFactory });
